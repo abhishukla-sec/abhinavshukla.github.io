@@ -52,35 +52,95 @@
 <script>
 const roadmapData = [
   { week: "WEEK 01", title: "Linux Internals & OverTheWire Bandit (0-34)", progress: 100, status: "completed", logs: [
-    { id: "Day 01-07", date: "Dec 20-21", topic: "SUID/SGID, grep, awk, sed & Bandit 0-34", deliverable: "Bandit Playbook", status: "Done", notes: "find / -perm -u=s -type f 2>/dev/null\nCompleted all 34 Bandit levels." }
+    {
+      id: "Pre-Log Summary",
+      date: "Completed Prior to Dec 25",
+      topic: "SUID/SGID, grep, awk, sed & Bandit Levels 0–34",
+      deliverable: "Bandit Summary",
+      status: "Done ✅",
+      experience: "Completed all 34 levels of OverTheWire Bandit before launching this live log portal. Mastered Linux file permissions, cron jobs, and text parsing.",
+      notes: "find / -perm -u=s -type f 2>/dev/null\ngrep -v 'millionth' data.txt | awk '{print $2}'",
+      image: ""
+    }
   ]},
   { week: "WEEK 02", title: "OSI/TCP-IP Models, Subnetting, ARP & DNS", progress: 100, status: "completed", logs: [
-    { id: "Day 01-07", date: "Dec 22", topic: "CIDR Subnetting, ARP Cache & DNS Resolution", deliverable: "Network Notes", status: "Done", notes: "ip a && arp -n && dig +trace example.com" }
+    {
+      id: "Pre-Log Summary",
+      date: "Completed Prior to Dec 25",
+      topic: "CIDR Subnetting, ARP Cache & DNS Resolution",
+      deliverable: "Network Summary",
+      status: "Done ✅",
+      experience: "Completed networking fundamentals prior to live logging. Understood packet routing, subnet masks, and DNS hierarchy.",
+      notes: "ip a && arp -n && dig +trace example.com",
+      image: ""
+    }
   ]},
   { week: "WEEK 03", title: "TCP/UDP Transport & Wireshark Packet Inspection", progress: 85, status: "active", logs: [
-    { id: "Day 01-05", date: "Dec 23-24", topic: "TCP 3-Way Handshake & Display Filters", deliverable: "Wireshark Filters", status: "Done", notes: "tcp.flags.syn == 1 && tcp.flags.ack == 0" },
-    { id: "Day 06", date: "Dec 25", topic: "ICMP Tunneling & DNS Exfiltration Forensics", deliverable: "PCAP Report", status: "Active", notes: "Analyzing anomalous DNS queries and ICMP payloads in Wireshark." },
-    { id: "Day 07", date: "Dec 26", topic: "Full Network Traffic Analysis Challenge", deliverable: "Pending", status: "Upcoming", notes: "Scheduled next." }
+    {
+      id: "Day 01-05",
+      date: "Prior to Dec 25",
+      topic: "TCP 3-Way Handshake & Display Filters",
+      deliverable: "Wireshark Filters",
+      status: "Done ✅",
+      experience: "Practiced live HTTP/DNS packet captures and TCP stream reconstruction.",
+      notes: "tcp.flags.syn == 1 && tcp.flags.ack == 0",
+      image: ""
+    },
+    {
+      id: "Day 06 (Live Start)",
+      date: "Dec 25, 2026",
+      topic: "ICMP Tunneling & DNS Exfiltration Forensics",
+      deliverable: "PCAP Report & Proof",
+      status: "Active 🔥",
+      experience: "Live documentation started today! Analyzed anomalous DNS query lengths and ICMP payload sizes in Wireshark on Kali Linux VM.",
+      notes: "dns.qry.name.len > 30 || icmp.data_len > 48",
+      image: "day6.png"
+    },
+    {
+      id: "Day 07",
+      date: "Dec 26, 2026",
+      topic: "Full Network Traffic Analysis Challenge",
+      deliverable: "Pending",
+      status: "Upcoming ⏳",
+      experience: "Next session: Full PCAP investigation challenge with screenshots.",
+      notes: "Scheduled next.",
+      image: ""
+    }
   ]},
   { week: "WEEK 04", title: "Active Reconnaissance & Nmap Scanning Mastery", progress: 0, status: "upcoming", logs: [
-    { id: "Day 01", date: "Upcoming", topic: "SYN/Connect Scans & NSE Scripts", deliverable: "Nmap Report", status: "Upcoming", notes: "Scanning local Metasploitable 2 VM." }
+    { id: "Day 01", date: "Upcoming", topic: "SYN/Connect Scans & NSE Scripts", deliverable: "Nmap Report", status: "Upcoming ⏳", experience: "Will be documented live with Nmap outputs & screenshots.", notes: "nmap -sS -sV -O target_ip", image: "" }
   ]},
   { week: "WEEK 05-08", title: "Month 2: Bash Automation & Python Socket Tools", progress: 0, status: "upcoming", logs: [
-    { id: "Milestone", date: "Month 2", topic: "Custom Multi-Threaded Python Port Scanner", deliverable: "GitHub Repo", status: "Upcoming", notes: "Python socket & threading." }
+    { id: "Milestone", date: "Month 2", topic: "Custom Multi-Threaded Python Port Scanner", deliverable: "GitHub Repo", status: "Upcoming ⏳", experience: "Upcoming build.", notes: "Python socket & threading.", image: "" }
   ]},
   { week: "WEEK 09-12", title: "Month 3: Burp Suite, SQLi, XSS & TryHackMe Rooms", progress: 0, status: "upcoming", logs: [
-    { id: "Milestone", date: "Month 3", topic: "PortSwigger Academy + Simple CTF, RootMe, Mr. Robot", deliverable: "4 Writeups", status: "Upcoming", notes: "Full kill-chain execution." }
+    { id: "Milestone", date: "Month 3", topic: "PortSwigger Academy + Simple CTF, RootMe, Mr. Robot", deliverable: "4 Writeups", status: "Upcoming ⏳", experience: "Upcoming capstone.", notes: "Full kill-chain execution.", image: "" }
   ]}
 ];
 
 let filterMode = 'all';
 
+function injectFlashBanner() {
+  const controls = document.querySelector('.controls-bar');
+  if (!controls) return;
+
+  const style = document.createElement('style');
+  style.textContent = '@keyframes cyberFlash { 0%, 100% { border-color: #00f3ff; box-shadow: 0 0 12px rgba(0,243,255,0.15); } 50% { border-color: #00ff41; box-shadow: 0 0 18px rgba(0,255,65,0.3); } }';
+  document.head.appendChild(style);
+
+  const banner = document.createElement('div');
+  banner.style.cssText = 'background:rgba(0,243,255,0.06);border:1px solid #00f3ff;border-left:4px solid #00ff41;padding:12px 16px;border-radius:6px;margin-bottom:20px;font-size:0.86rem;color:#e2e8f0;animation:cyberFlash 3s infinite;';
+  banner.innerHTML = '<strong style="color:#00ff41;">📡 LIVE LOGGING INITIATED (DEC 25, 2026 • WEEK 03 DAY 06):</strong> Weeks 01–02 were completed prior to deploying this portal. All detailed daily progress, personal field experiences, and lab screenshots are documented live from today onward.';
+
+  controls.parentNode.insertBefore(banner, controls);
+}
+
 function showToast(msg) {
   const t = document.createElement('div');
-  t.style.cssText = 'position:fixed;bottom:20px;right:20px;background:#0f141b;border:1px solid #00ff41;border-left:4px solid #00ff41;color:#e2e8f0;padding:12px 16px;border-radius:6px;z-index:9999;font-size:0.85rem;box-shadow:0 4px 20px rgba(0,255,65,0.2);';
+  t.style.cssText = 'position:fixed;bottom:20px;right:20px;max-width:350px;background:#0f141b;border:1px solid #00ff41;border-left:4px solid #00ff41;color:#e2e8f0;padding:12px 16px;border-radius:6px;z-index:9999;font-size:0.84rem;box-shadow:0 4px 20px rgba(0,255,65,0.25);';
   t.textContent = msg;
   document.body.appendChild(t);
-  setTimeout(() => t.remove(), 6000);
+  setTimeout(() => t.remove(), 7500);
 }
 
 function renderWeeks() {
@@ -99,7 +159,7 @@ function renderWeeks() {
     const body = document.createElement('div');
     body.className = 'week-body';
     const tbl = document.createElement('table');
-    tbl.innerHTML = '<thead><tr><th>Session</th><th>Date</th><th>Topic</th><th>Notes</th><th>Status</th></tr></thead>';
+    tbl.innerHTML = '<thead><tr><th>Session</th><th>Date</th><th>Topic</th><th>Notes &amp; Proof</th><th>Status</th></tr></thead>';
     const tb = document.createElement('tbody');
 
     w.logs.forEach(l => {
@@ -108,7 +168,41 @@ function renderWeeks() {
       tr.querySelector('button').onclick = () => {
         document.getElementById('modal-title').textContent = l.id + ': ' + l.topic;
         document.getElementById('modal-date').textContent = 'Date: ' + l.date;
-        document.getElementById('modal-body').innerHTML = '<pre>' + l.notes + '</pre>';
+
+        const mBody = document.getElementById('modal-body');
+        mBody.innerHTML = '';
+
+        if (l.experience) {
+          const expTitle = document.createElement('h4');
+          expTitle.style.cssText = 'color:#00f3ff;margin-bottom:5px;font-size:0.9rem;';
+          expTitle.textContent = '> FIELD EXPERIENCE & LEARNINGS:';
+          const expText = document.createElement('p');
+          expText.style.cssText = 'color:#cbd5e1;font-size:0.9rem;margin-bottom:12px;line-height:1.5;';
+          expText.textContent = l.experience;
+          mBody.append(expTitle, expText);
+        }
+
+        if (l.notes) {
+          const cmdTitle = document.createElement('h4');
+          cmdTitle.style.cssText = 'color:#00ff41;margin-bottom:5px;font-size:0.9rem;';
+          cmdTitle.textContent = '> COMMANDS & PAYLOADS:';
+          const pre = document.createElement('pre');
+          pre.textContent = l.notes;
+          mBody.append(cmdTitle, pre);
+        }
+
+        if (l.image) {
+          const imgTitle = document.createElement('h4');
+          imgTitle.style.cssText = 'color:#00f3ff;margin:12px 0 8px 0;font-size:0.9rem;';
+          imgTitle.textContent = '> LAB SCREENSHOT PROOF:';
+          const img = document.createElement('img');
+          img.src = l.image;
+          img.alt = l.topic;
+          img.style.cssText = 'width:100%;border-radius:6px;border:1px solid #212b38;margin-top:5px;';
+          img.onerror = () => { img.style.display = 'none'; };
+          mBody.append(imgTitle, img);
+        }
+
         document.getElementById('note-modal').style.display = 'flex';
       };
       tb.appendChild(tr);
@@ -139,7 +233,7 @@ document.querySelectorAll('.filter-btn').forEach(b => {
 const cmds = {
   help: "Commands: whoami, status, skills, flag, clear",
   whoami: "Abhinav Shukla | Class 11 PCM | Target: IIT Kanpur B.Cyber",
-  status: "Active: Week 03 Day 06 (Wireshark PCAP Forensics)",
+  status: "Live Logging Started: Dec 25, 2026 (Week 03 Day 06 - Wireshark Forensics)",
   skills: "Kali Linux, Wireshark, Nmap, Python, Bash, Git",
   flag: "CTF_FLAG{ABHINAV_HACKS_FROM_FIRST_PRINCIPLES_2026}"
 };
@@ -157,8 +251,8 @@ inp.onkeydown = (e) => {
   }
 };
 
+injectFlashBanner();
 renderWeeks();
-showToast('⚡ LATEST UPDATE: Week 03 - Day 06 (Wireshark Forensics Active)');
 </script>
 </body>
 </html>
