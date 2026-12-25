@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhinav Shukla | Cyber Security Command Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="operator-info">
+            <h1>&gt; ABHINAV_SHUKLA // CYBER_LOG</h1>
+            <div class="operator-meta">
+                Target: <span>IIT Kanpur B.Cyber</span> | Rig: <span>Kali Linux VM (HP 15)</span> | Status: <span>Active Grind</span>
+            </div>
+        </div>
+        <button class="mode-toggle" id="toggle-term-btn">[ Toggle Terminal ]</button>
+    </header>
+
+    <div id="terminal-box">
+        <div class="terminal-header">Interactive Kali Shell — Type 'help', 'whoami', 'status', 'skills', or 'flag'</div>
+        <div id="terminal-output">Welcome to Abhinav's Security Log Terminal. Type 'help' to see available commands.</div>
+        <div class="terminal-input-line">
+            <span class="prompt">abhinav@kali:~$</span>
+            <input type="text" id="terminal-input" placeholder="Enter command..." autofocus>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <h2 class="section-title">// 90-DAY HACKER BLUEPRINT &amp; DAILY LOGS</h2>
+        <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all">All Weeks</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+            <button class="filter-btn" data-filter="active">In Progress</button>
+        </div>
+    </div>
+
+    <div id="weeks-container"></div>
+</div>
+
+<div class="modal" id="note-modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-modal-btn">&times;</span>
+        <h3 id="modal-title" style="color: var(--neon-cyan);"></h3>
+        <p id="modal-date" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;"></p>
+        <div class="modal-body" id="modal-body" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
