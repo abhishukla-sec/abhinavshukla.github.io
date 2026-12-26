@@ -1,4 +1,4 @@
- const SUPABASE_URL = 'https://xlollkulkptpdighzgfn.supabase.co';
+const SUPABASE_URL = 'https://xlollkulkptpdighzgfn.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_C8AT8eRCrcdXdH2mTTMcrg_Wr5cqSez';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -21,7 +21,28 @@ let allLogs = [];
 
 const STATUS_OPTIONS = ['Done ✅', 'Pending ⏳', 'Just Missed ⚠️', 'Day Missed ❌'];
 
-// Day number nikalne ka helper (e.g. "day 7 (afternoon)" -> "7", "Day 06" -> "6")
+// A. UI Polish: "Week 03 • Day 06" hatana + "Work Hard" Background lagana
+(function applyCustomTheme() {
+  // 1. Background image ("work hard" dark aesthetic with overlay so text stays readable)
+  document.body.style.backgroundImage =
+    "linear-gradient(rgba(6, 10, 14, 0.86), rgba(6, 10, 14, 0.90)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80')";
+  document.body.style.backgroundSize = 'cover';
+  document.body.style.backgroundPosition = 'center';
+  document.body.style.backgroundAttachment = 'fixed';
+  document.body.style.backgroundRepeat = 'no-repeat';
+
+  // 2. Top header se hardcoded "Status: Week 03 • Day 06" hatayein
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.nodeValue && node.nodeValue.includes('Week 03 • Day 06')) {
+      node.nodeValue = node.nodeValue.replace(/\s*\|\s*Status:\s*Week 03\s*•\s*Day 06/i, '');
+      node.nodeValue = node.nodeValue.replace(/Status:\s*Week 03\s*•\s*Day 06/i, '');
+    }
+  }
+})();
+
+// Helper: "day 7 (afternoon)" -> "7"
 function extractDayNum(text) {
   if (!text) return null;
   const match = text.toLowerCase().match(/day\s*0*(\d+)/);
@@ -44,10 +65,10 @@ async function loadLogs() {
   renderTable();
   renderPendingPanel();
   syncWeekHeaderProgress();
-  syncUpperWeeksTable(); // <--- Upar wale Week table me proof & status auto-update
+  syncUpperWeeksTable();
 }
 
-// 2. Upar wale Week table (NOTES & PROOF + STATUS) ko Supabase se link karein
+// 2. Upar wale Week table me Proofs & Status dropdown auto-link karein
 function syncUpperWeeksTable() {
   const upperRows = document.querySelectorAll('#weeks-container table tbody tr');
   if (!upperRows.length) return;
@@ -57,20 +78,18 @@ function syncUpperWeeksTable() {
     if (tds.length < 5) return;
 
     const sessionText = tds[0].textContent.trim();
-    // "Day 01-05" jaisi range wali rows ko skip karein
-    if (sessionText.includes('-')) return;
+    if (sessionText.includes('-')) return; // "Day 01-05" skip karein
 
     const rowDay = extractDayNum(sessionText);
     if (!rowDay) return;
 
-    // Is day se match hone wale saare Supabase logs dhoondhein
     const matchedLogs = allLogs.filter(log => extractDayNum(log.session) === rowDay);
     if (matchedLogs.length === 0) return;
 
-    // 4th column: NOTES & PROOF me saare proof links / notes dikhayein
+    // 4th column: NOTES & PROOF auto-link
     const proofsHtml = matchedLogs.map(log => {
       if (log.photo_url) {
-        return `<a href="${log.photo_url}" target="_blank" style="display:inline-block;margin:2px;padding:3px 6px;border:1px solid #00ff88;border-radius:4px;color:#00ff88;text-decoration:none;font-size:12px;">[View Proof 📸]</a>`;
+        return `<a href="${log.photo_url}" target="_blank" style="display:inline-block;margin:2px;padding:3px 7px;border:1px solid #00ff88;border-radius:4px;color:#00ff88;text-decoration:none;font-size:12px;">[View Proof 📸]</a>`;
       }
       if (log.notes) {
         return `<span style="display:inline-block;margin:2px;font-size:12px;">[${log.notes}]</span>`;
@@ -78,13 +97,19 @@ function syncUpperWeeksTable() {
       return '';
     }).filter(Boolean).join(' ');
 
-    if (proofsHtml) {
-      tds[3].innerHTML = proofsHtml;
-    }
+    if (proofsHtml) tds[3].innerHTML = proofsHtml;
 
-    // 5th column: STATUS ko latest log ke status se update karein
-    if (matchedLogs[0].status) {
-      tds[4].innerHTML = matchedLogs[0].status;
+    // 5th column: STATUS dropdown (admin ke liye) ya plain status
+    const latest = matchedLogs[0];
+    if (isAdmin) {
+      tds[4].innerHTML = `
+        <select onchange="quickUpdateStatus(${latest.id}, this.value)"
+          style="padding:4px 6px;background:#111820;color:#fff;border:1px solid #00ff88;border-radius:4px;font-size:12px;cursor:pointer;">
+          ${STATUS_OPTIONS.map(opt => `<option value="${opt}" ${latest.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+        </select>
+      `;
+    } else if (latest.status) {
+      tds[4].innerHTML = latest.status;
     }
   });
 }
@@ -109,11 +134,11 @@ function renderTable() {
     const statusCell = isAdmin
       ? `
         <div style="display:flex;align-items:center;gap:6px;">
-          <input type="checkbox" ${isDone ? 'checked' : ''} title="Mark Day Done"
+          <input type="checkbox" ${isDone ? 'checked' : ''} title="Mark Done"
             onchange="quickUpdateStatus(${row.id}, this.checked ? 'Done ✅' : 'Pending ⏳')"
             style="width:16px;height:16px;cursor:pointer;accent-color:#00ff88;" />
           <select onchange="quickUpdateStatus(${row.id}, this.value)"
-            style="padding:4px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;font-size:12px;">
+            style="padding:4px 6px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;font-size:12px;cursor:pointer;">
             ${STATUS_OPTIONS.map(opt => `<option value="${opt}" ${row.status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
           </select>
         </div>
@@ -131,7 +156,7 @@ function renderTable() {
   });
 }
 
-// 4. Status update (Checkbox ya Dropdown)
+// 4. Status update
 window.quickUpdateStatus = async function(id, newStatus) {
   const { error } = await supabaseClient
     .from('daily_logs')
@@ -145,19 +170,15 @@ window.quickUpdateStatus = async function(id, newStatus) {
 // 5. Pending / Missed Work Panel
 function renderPendingPanel() {
   if (!pendingList) return;
-
   const pendingItems = allLogs.filter(row => {
     const s = (row.status || '').toLowerCase();
     return s.includes('pending') || s.includes('missed') || (row.missed_work && row.missed_work.trim() !== '');
   });
-
   if (pendingCount) pendingCount.textContent = pendingItems.length;
-
   if (pendingItems.length === 0) {
     pendingList.innerHTML = `<p style="color:#00ff88;">All clear! Koi pending ya missed kaam nahi hai. 🔥</p>`;
     return;
   }
-
   pendingList.innerHTML = pendingItems.map(item => `
     <div style="padding:10px;margin-bottom:8px;border:1px solid #ff9f43;border-radius:6px;background:#111820;">
       <div style="display:flex;justify-content:space-between;color:#00d2ff;font-size:12px;">
@@ -178,12 +199,8 @@ function syncWeekHeaderProgress() {
   }
 }
 
-if (pendingBtn && pendingModal) {
-  pendingBtn.addEventListener('click', () => pendingModal.style.display = 'flex');
-}
-if (closePendingBtn && pendingModal) {
-  closePendingBtn.addEventListener('click', () => pendingModal.style.display = 'none');
-}
+if (pendingBtn && pendingModal) pendingBtn.addEventListener('click', () => pendingModal.style.display = 'flex');
+if (closePendingBtn && pendingModal) closePendingBtn.addEventListener('click', () => pendingModal.style.display = 'none');
 
 async function checkAuth() {
   const { data: { session } } = await supabaseClient.auth.getSession();
@@ -202,6 +219,7 @@ async function checkAuth() {
     if (passInput) passInput.style.display = 'inline-block';
   }
   renderTable();
+  syncUpperWeeksTable();
 }
 
 if (loginBtn) {
@@ -233,22 +251,13 @@ if (logForm) {
 
     if (file) {
       const fileName = `${Date.now()}_${file.name.replace(/\s+/g, '_')}`;
-      const { error: uploadError } = await supabaseClient
-        .storage
-        .from('log-photos')
-        .upload(fileName, file);
-
+      const { error: uploadError } = await supabaseClient.storage.from('log-photos').upload(fileName, file);
       if (uploadError) {
         if (statusMsg) statusMsg.textContent = '';
         alert('Photo upload failed: ' + uploadError.message);
         return;
       }
-
-      const { data: publicUrlData } = supabaseClient
-        .storage
-        .from('log-photos')
-        .getPublicUrl(fileName);
-
+      const { data: publicUrlData } = supabaseClient.storage.from('log-photos').getPublicUrl(fileName);
       uploadedPhotoUrl = publicUrlData.publicUrl;
     }
 
@@ -266,10 +275,7 @@ if (logForm) {
       photo_url: uploadedPhotoUrl
     };
 
-    const { error } = await supabaseClient
-      .from('daily_logs')
-      .insert([newLog]);
-
+    const { error } = await supabaseClient.from('daily_logs').insert([newLog]);
     if (error) {
       if (statusMsg) statusMsg.textContent = '';
       alert('Save failed: ' + error.message);
