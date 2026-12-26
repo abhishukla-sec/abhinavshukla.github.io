@@ -1,3 +1,5 @@
+const SUPABASE_URL = 'https://xlollkulkptpdighzgfn.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_C8AT8eRCrcdXdH2mTTMcrg_Wr5cqSez';
 const roadmapData = [
   { week: "WEEK 01", title: "Linux Internals & OverTheWire Bandit (0-34)", progress: 100, status: "completed", logs: [
     { id: "Day 01-07", date: "Dec 20-21", topic: "SUID/SGID, grep, awk, sed & Bandit 0-34", deliverable: "Bandit Playbook", status: "Done", notes: "find / -perm -u=s -type f 2>/dev/null\nCompleted all 34 Bandit levels." }
