@@ -39,7 +39,50 @@
 
     <div id="weeks-container"></div>
 </div>
+<!-- Yahan se paste karein: <div id="weeks-container"></div> ke neeche -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<div id="cyber-admin-box" style="margin:24px 0;padding:16px;border:1px solid #00ff88;border-radius:8px;background:#0a0f14;color:#e0e0e0;">
+  <h3 style="margin:0 0 12px 0;color:#00ff88;">// LIVE DAILY LOGS (SUPABASE)</h3>
+
+  <div id="auth-box" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+    <input type="email" id="email" placeholder="Admin Email" style="padding:7px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <input type="password" id="password" placeholder="Password" style="padding:7px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <button id="login-btn" style="padding:7px 14px;background:#00ff88;color:#000;font-weight:bold;border:none;border-radius:4px;cursor:pointer;">Login to Add Log</button>
+    <button id="logout-btn" style="display:none;padding:7px 14px;background:#ff4d4d;color:#fff;border:none;border-radius:4px;cursor:pointer;">Logout</button>
+  </div>
+
+  <form id="log-form" style="display:none;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;">
+    <input type="date" id="log-date" required style="padding:7px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <input type="text" id="day-label" placeholder="e.g. Day 06 / Day 07" required style="padding:7px;width:140px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <input type="text" id="topic" placeholder="Topic studied today" required style="padding:7px;flex:1;min-width:200px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <input type="text" id="notes" placeholder="Notes / Link text" style="padding:7px;width:150px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;" />
+    <input type="file" id="photo-input" accept="image/*" style="padding:5px;color:#ccc;max-width:200px;" />
+    <select id="status" style="padding:7px;background:#111820;color:#fff;border:1px solid #334;border-radius:4px;">
+      <option value="Active 🔥">Active 🔥</option>
+      <option value="Done ✅">Done ✅</option>
+      <option value="Upcoming ⏳">Upcoming ⏳</option>
+    </select>
+    <button type="submit" style="padding:7px 16px;background:#00ff88;color:#000;font-weight:bold;border:none;border-radius:4px;cursor:pointer;">Save Log</button>
+    <span id="save-status" style="color:#00ff88;font-weight:bold;"></span>
+  </form>
+
+  <table style="width:100%;margin-top:16px;border-collapse:collapse;">
+    <thead>
+      <tr>
+        <th>Session</th>
+        <th>Date</th>
+        <th>Topic</th>
+        <th>Notes &amp; Proof</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="logs-tbody"></tbody>
+  </table>
+</div>
+
+<script src="app.js"></script>
+<!-- Yahan tak -->
 <div class="modal" id="note-modal">
     <div class="modal-content">
         <span class="close-modal" id="close-modal-btn">&times;</span>
